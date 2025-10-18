@@ -1,0 +1,250 @@
+ :root {
+  --rojo-banda: #d62828;
+  --azul-banda: #397018;
+  --dorado: #fcbf49;
+  --blanco: #fff;
+  --gris-claro: #f8f9fa;
+  --gris-oscuro: #222;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--gris-claro);
+  color: var(--azul-banda);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 🔺 Encabezado */
+header {
+  background: linear-gradient(90deg, var(--azul-banda), var(--rojo-banda));
+  color: var(--blanco);
+  text-align: center;
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--dorado);
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+/* 🧭 Menú de navegación */
+nav ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+nav li {
+  display: inline-block;
+  margin: 0 12px;
+}
+
+nav a {
+  color: var(--dorado);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: var(--dorado);
+  color: var(--azul-banda);
+  transform: scale(1.1);
+}
+
+/* Asegura que el enlace activo (página actual) destaque */
+nav a:active, nav a:focus, nav a:visited {
+  color: var(--dorado);
+}
+
+/* 🎷 Hero principal */
+.hero {
+  background: url("fotos/b\ -\ copia.jpg") center/cover no-repeat;
+  color: var(--blanco);
+  text-align: center;
+  padding: 140px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.hero h2, .hero p {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--dorado);
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+  animation: slideDown 1s ease forwards;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  color: var(--blanco);
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+  animation: fadeIn 2s ease forwards;
+}
+
+/* ✨ Animaciones */
+@keyframes slideDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 🧱 Secciones generales */
+section {
+  padding: 60px 20px;
+  text-align: center;
+  background: var(--gris-claro);
+}
+
+section h2 {
+  color: var(--rojo-banda);
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--dorado);
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+/* 🖼️ Galería */
+.galeria .imagenes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.galeria img {
+  width: 280px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* 🏅 Logros y Actividades */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: var(--blanco);
+  margin: 10px auto;
+  padding: 12px 20px;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+li:hover {
+  transform: scale(1.03);
+}
+
+/* 📬 Formulario de contacto */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--blanco);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--azul-banda);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--rojo-banda);
+  outline: none;
+}
+
+button {
+  background: var(--rojo-banda);
+  color: var(--blanco);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: var(--dorado);
+  color: var(--gris-oscuro);
+  transform: scale(1.05);
+}
+
+/* 🎵 Footer */
+footer {
+  background: var(--azul-banda);
+  color: var(--blanco);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-top: 5px solid var(--dorado);
+} 
